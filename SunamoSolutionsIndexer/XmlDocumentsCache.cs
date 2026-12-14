@@ -1,35 +1,63 @@
 namespace SunamoSolutionsIndexer;
 
+/// <summary>
+/// Represents the xml documents cache type.
+/// </summary>
 public class XmlDocumentsCache
 {
     private const string Nullable = "<Nullable>enable</Nullable>";
     private const string DebugTypeNone = "<DebugType>none</DebugType>";
+    /// <summary>
+    /// The type.
+    /// </summary>
     public static Type Type = typeof(XmlDocumentsCache);
+    /// <summary>
+    /// The cache.
+    /// </summary>
     public static Dictionary<string, XmlDocument> Cache = new();
 
     // In key is csproj path
     // In value is absolute path of references (recursive)
+    /// <summary>
+    /// The project deps.
+    /// </summary>
     public static Dictionary<string, List<string>> ProjectDeps = new();
 
+    /// <summary>
+    /// Delegate that builds the project dependency tree list.
+    /// </summary>
     public static Func<string, Dictionary<string, XmlDocument>?,
             Task<List<string>>
         >
         BuildProjectsDependencyTreeList = null!;
 
+    /// <summary>
+    /// The nulled.
+    /// </summary>
     public static int Nulled;
+    /// <summary>
+    /// The clpb.
+    /// </summary>
     public static IProgressBarDC? Clpb = null;
+    /// <summary>
+    /// The cant be load with dict to avoid collection was changed but can with null.
+    /// </summary>
     public static List<string> CantBeLoadWithDictToAvoidCollectionWasChangedButCanWithNull = new();
 
-    // Nemůže se volat společně s .Result! viz. https://stackoverflow.com/a/65820543/9327173 Způsobí to deadlock! Musím to
-    // dělat přes ThisApp.async_
+    // Cannot be called together with .Result! See https://stackoverflow.com/a/65820543/9327173 It causes a deadlock! I must
+    // do via ThisApp.async_
     // Can return null during many situations
     // For example when ignored => must always checking for null
+    /// <summary>
+    /// Get.
+    /// </summary>
+    /// <param name="path">The path.</param>
+    /// <returns>The get result.</returns>
     public static
         async Task<ResultWithExceptionDC<XmlDocument>>
         Get(string path)
     {
-        // Tady to mít je píčovina. To se nemůže nikdy s malým vyskytnout
-        //path = SH.FirstCharUpper(path);
+        // Having this here is pointless. It can never occur with lowercase
         if (Cache.ContainsKey(path)) return new ResultWithExceptionDC<XmlDocument>(Cache[path]);
         if (Ignored.IsIgnored(path))
         {
@@ -42,24 +70,13 @@ public class XmlDocumentsCache
         var doc = new XmlDocument();
         // HACK: XmlStreamReader will fail if the file is encoded in UTF-8 but has <?xml version="1.0" encoding="utf-16"?>
         // To work around this, we load the XML content into a string and use XmlDocument.LoadXml() instead.
-        // Zde bylo async. Ale na řádku s .ConfigureAwait(false) se to zaseklo. Proto je tu teď pouze ReadAllText
-        //if (cache.ContainsKey(path))
-        //{
-        //    return cache[path];
-        //}
+        // This used to be async. But it got stuck on the line with .ConfigureAwait(false). That is why there is only ReadAllText now
         string? xml = null;
-        //if (ThisApp.async_)
-        //{
         xml =
-            // Tohle nechápu. FubuCsProjFile i SunamoExceptions jsou net7.0.
-            // co to je za dementní chybu This call site is reachable on all platforms. 'File.ReadAllTextAsyncAsync(string)' is only supported on: 'Windows' 7.0 and later.
+            // I do not get this. FubuCsProjFile and SunamoExceptions are both net7.0.
+            // what a stupid error is this: This call site is reachable on all platforms. 'File.ReadAllTextAsyncAsync(string)' is only supported on: 'Windows' 7.0 and later.
             await
                 FileAsync.ReadAllTextAsync(path);
-        //}
-        //else
-        //{
-        //    xml = FileAsync.ReadAllTextAsync(path);
-        //}
         if (xml.Contains(GitConsts.startingHead))
         {
             Cache.Add(path, null!);
@@ -87,12 +104,7 @@ public class XmlDocumentsCache
         {
             doc.PreserveWhitespace = true;
             doc.LoadXml(xml);
-            // Zřejmě mi toto vyhazovalo výjimku
-            //var ox = doc.OuterXml;
-            //if (Cache.ContainsKey(path))
-            //{
-            //    return Cache[path];
-            //}
+            // This apparently threw an exception for me
             Cache.Add(path, doc);
         }
         catch
@@ -100,13 +112,10 @@ public class XmlDocumentsCache
             var index = Cache.Keys.ToList().IndexOf(path);
             Cache.Add(path, null!);
             Nulled++;
-            //ThrowEx.NotValidXml(path, ex);
             return new ResultWithExceptionDC<XmlDocument>();
         }
 
-        //lock (_lock)
-        //{
-        // Toto bych měl dělat mimo Parallel
+        // I should do this outside Parallel
         if (BuildProjectsDependencyTreeList != null)
         {
             var list =
@@ -115,7 +124,6 @@ public class XmlDocumentsCache
             ProjectDeps.Add(path, list);
         }
 
-        //}
         return new ResultWithExceptionDC<XmlDocument>(doc);
     }
 
@@ -133,18 +141,27 @@ public class XmlDocumentsCache
         }
     }
 
+    /// <summary>
+    /// Initializes a new instance of the build project deps class.
+    /// </summary>
+    /// <param name="path">The path.</param>
+    /// <param name="null">The null.</param>
     public static Dictionary<string, XmlDocument> BuildProjectDeps()
     {
         var xd = new Dictionary<string, XmlDocument>();
-        // Všechny načtené XML dokumenty do xd
+        // All loaded XML documents into xd
         foreach (var item in Cache)
-            // Zde je problémů několik. xd má pouhý 1 element, ačkoliv XmlDocumentsCache.Cache jich má 41
-            // ProjectDeps má poté 41.
+            // There are several problems here. xd has only 1 element, although XmlDocumentsCache.Cache has 41
+            // ProjectDeps then has 41.
             if (item.Value != null)
                 xd.Add(item.Key, item.Value);
         return xd;
     }
 
+    /// <summary>
+    /// Bad xml.
+    /// </summary>
+    /// <returns>The bad xml result.</returns>
     public static List<string> BadXml()
     {
         var withNull = Cache.Where(entry => entry.Value == null);
@@ -153,6 +170,12 @@ public class XmlDocumentsCache
         return badXmlPaths;
     }
 
+    /// <summary>
+    /// Set.
+    /// </summary>
+    /// <param name="path">The path.</param>
+    /// <param name="xmlContent">The xml content.</param>
+    /// <param name="saveToFile">The save to file.</param>
     public static
         async Task
         Set(string path, string xmlContent, bool saveToFile = false)
@@ -164,6 +187,12 @@ public class XmlDocumentsCache
             Set(path, xd, saveToFile);
     }
 
+    /// <summary>
+    /// Set.
+    /// </summary>
+    /// <param name="path">The path.</param>
+    /// <param name="document">The document.</param>
+    /// <param name="saveToFile">The save to file.</param>
     public static
         async Task
         Set(string path, XmlDocument document, bool saveToFile = false)

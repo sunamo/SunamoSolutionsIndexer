@@ -1,4 +1,3 @@
-// variables names: ok
 namespace SunamoDevCode.Tests;
 
 using Microsoft.Extensions.Logging;
@@ -59,12 +58,10 @@ public class FoldersWithSolutionsTests
     {
         var basePath = @"E:\vs\";
 
-        //DefaultPaths.eVs = basePath;
         FoldersWithSolutions.PairProjectFolderWithEnum(TestLogger.Instance, basePath);
         FoldersWithSolutions instance = new FoldersWithSolutions(TestLogger.Instance, basePath, null!, false);
         instance.Reload(TestLogger.Instance, basePath, null!);
-        var solutions = instance.GetSolutions(SunamoSolutionsIndexer._sunamo.RepositoryLocal.Vs17);
-        //instance.Reload()
+        var solutions = instance.GetSolutions(SunamoSolutionsIndexer._sunamo.SunamoDevCodeBase.RepositoryLocal.Vs17);
     }
 
     /// <summary>

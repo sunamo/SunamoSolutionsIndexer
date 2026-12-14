@@ -6,6 +6,9 @@ namespace SunamoSolutionsIndexer._sunamo.SunamoDevCodeBase;
 /// </summary>
 public class PpkOnDriveDC : PpkOnDriveDevCodeBase<string>
 {
+    /// <summary>
+    /// Gets or sets the remove duplicates.
+    /// </summary>
     public bool RemoveDuplicates { get; set; } = false;
 
     /// <summary>
@@ -30,6 +33,9 @@ public class PpkOnDriveDC : PpkOnDriveDevCodeBase<string>
     {
     }
 
+    /// <summary>
+    /// Load.
+    /// </summary>
     public override
         async Task
         Load()
@@ -39,10 +45,8 @@ public class PpkOnDriveDC : PpkOnDriveDevCodeBase<string>
             AddRange(SHGetLines.GetLines(
                 await
                     FileAsync.ReadAllTextAsync(args.File)));
-            //CA.RemoveStringsEmpty2(this);
             if (RemoveDuplicates)
             {
-                //CAG.RemoveDuplicitiesList<string>(this);
                 var data = this.ToList();
                 await Clear();
                 data = data.Distinct().ToList();

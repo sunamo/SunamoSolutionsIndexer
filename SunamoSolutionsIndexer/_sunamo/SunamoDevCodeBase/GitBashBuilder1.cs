@@ -1,13 +1,14 @@
 namespace SunamoSolutionsIndexer._sunamo.SunamoDevCodeBase;
 
-// EN: Variable names have been checked and replaced with self-descriptive names
-// CZ: Názvy proměnných byly zkontrolovány a nahrazeny samopopisnými názvy
 /// <summary>
 /// Builder of git bash commands.
 /// </summary>
 public partial class GitBashBuilder : IGitBashBuilder
 {
 
+    /// <summary>
+    /// Gets or sets the some errors occured.
+    /// </summary>
     public static string SomeErrorsOccured { get; set; } = "SomeErrorsOccured";
 
 #pragma warning restore

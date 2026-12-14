@@ -6,6 +6,9 @@ namespace SunamoSolutionsIndexer._sunamo.SunamoDevCodeBase;
 public abstract class PpkOnDriveDevCodeBase<T> : List<T>
 {
 
+    /// <summary>
+    /// The args.
+    /// </summary>
     protected PpkOnDriveDevCodeArgs args;
 
 
@@ -23,6 +26,9 @@ public abstract class PpkOnDriveDevCodeBase<T> : List<T>
         await Save();
     }
 
+    /// <summary>
+    /// Load.
+    /// </summary>
     public abstract
         Task
         Load();
@@ -44,10 +50,6 @@ public abstract class PpkOnDriveDevCodeBase<T> : List<T>
         {
             isSaving = true;
             var removedOrNotExists = false;
-            //if (FS.ExistsFile(args.File))
-            //{
-            //    removedOrNotExists = FS.TryDeleteFile(args.File);
-            //}
             if (removedOrNotExists)
             {
                 string content;
@@ -85,7 +87,6 @@ public abstract class PpkOnDriveDevCodeBase<T> : List<T>
     {
         this.args = args;
         File.AppendAllText(args.File, "");
-        //FS.CreateFileIfDoesntExists(args.File);
         Load(args.Load);
         if (args.LoadChangesFromDrive)
         {

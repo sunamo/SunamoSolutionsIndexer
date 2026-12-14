@@ -5,45 +5,102 @@ namespace SunamoSolutionsIndexer._sunamo.SunamoDevCodeBase;
 /// </summary>
 public enum TypeOfExtensionDC
 {
+    /// <summary>
+    /// The archive value.
+    /// </summary>
     archive,
+    /// <summary>
+    /// The image value.
+    /// </summary>
     image,
+    /// <summary>
+    /// The source code value.
+    /// </summary>
     source_code,
+    /// <summary>
+    /// The document text value.
+    /// </summary>
     documentText,
+    /// <summary>
+    /// The document binary value.
+    /// </summary>
     documentBinary,
+    /// <summary>
+    /// The database value.
+    /// </summary>
     database,
 
-    // prošel jsem zda v AllExtension jsou všechny textové
+    // I went through whether AllExtension contains all text ones
+    /// <summary>
+    /// The config text value.
+    /// </summary>
     configText,
 
     // XML, JSON, mdf, ldf, sdf, atd.
     // Can't name data because is difficult search (exists also database)
+    /// <summary>
+    /// The content text value.
+    /// </summary>
     contentText,
 
+    /// <summary>
+    /// The content binary value.
+    /// </summary>
     contentBinary,
 
-    // prošel jsem zda v AllExtension jsou všechny textové
+    // I went through whether AllExtension contains all text ones
     // ini, atd.
+    /// <summary>
+    /// The settings text value.
+    /// </summary>
     settingsText,
 
-    // prošel jsem zda v AllExtension jsou všechny textové
+    // I went through whether AllExtension contains all text ones
+    /// <summary>
+    /// The visual studio text value.
+    /// </summary>
     visual_studioText,
 
+    /// <summary>
+    /// The executable value.
+    /// </summary>
     executable,
+    /// <summary>
+    /// The binary value.
+    /// </summary>
     binary,
 
-    // u resourců by to asi tak nevadilo kdyby byly zakódovany třeba ve b64 ale pro jistotu je všechny řadím do binárních
-    // ať je nepoškodím
+    // for resources it would probably not matter if they were encoded e.g. in b64, but to be safe I sort them all as binary
+    // so that I do not damage them
+    /// <summary>
+    /// The resource value.
+    /// </summary>
     resource,
 
-    // prošel jsem zda v AllExtension jsou všechny textové
+    // I went through whether AllExtension contains all text ones
     // sql, cmd, ps1,
+    /// <summary>
+    /// The script value.
+    /// </summary>
     script,
 
+    /// <summary>
+    /// The font value.
+    /// </summary>
     font,
+    /// <summary>
+    /// The multimedia value.
+    /// </summary>
     multimedia,
+    /// <summary>
+    /// The temporary value.
+    /// </summary>
     temporary,
 
     // Is used when extension isn't know
-    // U ostatních souborů vypsat jejich popis z windows
+    // For other files, print their description from Windows
+    /// <summary>
+    /// The other value.
+    /// </summary>
     other
 }

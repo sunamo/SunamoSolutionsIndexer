@@ -1,7 +1,5 @@
 namespace SunamoSolutionsIndexer;
 
-// EN: Variable names have been checked and replaced with self-descriptive names
-// CZ: Názvy proměnných byly zkontrolovány a nahrazeny samopopisnými názvy
 public partial class FoldersWithSolutions
 {
     void AddProjectsFolder(List<string> projects, string folder)
@@ -16,12 +14,25 @@ public partial class FoldersWithSolutions
         }
     }
 
+    /// <summary>
+    /// Full path folders.
+    /// </summary>
+    /// <param name="usedRepository">The used repository.</param>
+    /// <param name="returnOnlyThese">The return only these.</param>
+    /// <returns>The full path folders result.</returns>
     public static List<string> FullPathFolders(RepositoryLocal usedRepository, List<string>? returnOnlyThese = null)
     {
         Dictionary<string, SolutionFolder>? solutionFoldersMap = null;
         return FullPathFolders(usedRepository, solutionFoldersMap, returnOnlyThese);
     }
 
+    /// <summary>
+    /// Full path folders.
+    /// </summary>
+    /// <param name="usedRepository">The used repository.</param>
+    /// <param name="solutionFoldersMap">The solution folders map.</param>
+    /// <param name="returnOnlyThese">The return only these.</param>
+    /// <returns>The full path folders result.</returns>
     public static List<string> FullPathFolders(RepositoryLocal usedRepository, Dictionary<string, SolutionFolder>? solutionFoldersMap, List<string>? returnOnlyThese = null)
     {
         List<string> lines = new List<string>();
